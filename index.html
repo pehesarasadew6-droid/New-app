@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SADEE VIP SIGNAL</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#020617;
+    color:white;
+    text-align:center;
+}
+
+/* BACKGROUND */
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background:url("https://images.unsplash.com/photo-1542751371-adc38448a05e") no-repeat center/cover;
+    opacity:0.3;
+    filter: brightness(0.7) contrast(1.3) saturate(1.4);
+    z-index:-1;
+}
+
+/* LOGIN */
+#loginScreen{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#020617;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.loginBox{
+    width:280px;
+    padding:20px;
+    border-radius:15px;
+    background:#0f172a;
+    box-shadow:0 0 15px #00ffcc;
+}
+
+/* CARD */
+.card{
+    width:340px;
+    margin:auto;
+    margin-top:30px;
+    padding:20px;
+    border-radius:20px;
+    background:#0f172a;
+    box-shadow:0 0 20px rgba(0,255,200,0.3);
+}
+
+input{
+    width:90%;
+    padding:12px;
+    margin:8px 0;
+    border:none;
+    border-radius:10px;
+    background:#111827;
+    color:white;
+}
+
+input[type="time"]{
+    background:white;
+    color:black;
+}
+
+button{
+    width:95%;
+    padding:12px;
+    margin-top:5px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(90deg,#ff00cc,#3333ff);
+    color:white;
+    font-weight:bold;
+}
+
+.smallBtn{
+    width:48%;
+    display:inline-block;
+}
+
+#clock{
+    color:#00ffcc;
+}
+
+/* STATUS */
+.status{
+    margin-top:10px;
+    padding:8px;
+    background:#111827;
+    border-radius:10px;
+    color:#00ffcc;
+}
+
+/* CHAT */
+#chatBox{
+    margin-top:15px;
+    padding:10px;
+    background:#111827;
+    border-radius:15px;
+}
+
+#messages{
+    height:120px;
+    overflow:auto;
+    background:#020617;
+    padding:10px;
+    border-radius:10px;
+}
+
+/* OWNER */
+.owner{
+    margin-top:15px;
+    color:#00ffcc;
+}
+
+/* ========================= */
+/* 🔥 UPGRADED ADMIN PANEL */
+/* ========================= */
+
+#panel{
+    display:none;
+    margin-top:15px;
+    padding:15px;
+    background:rgba(17,24,39,0.95);
+    border-radius:18px;
+    box-shadow:0 0 25px #00ffcc;
+    backdrop-filter:blur(10px);
+    animation:pop 0.3s ease-in-out;
+}
+
+@keyframes pop{
+    from{transform:scale(0.9);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+#panel input{
+    background:#020617;
+    border:1px solid #00ffcc;
+}
+
+.panelBox{
+    margin:10px 0;
+    padding:10px;
+    background:#020617;
+    border-radius:10px;
+}
+
+/* buttons inside panel */
+#panel button{
+    margin-top:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+<div class="loginBox">
+<h2>Enter Password</h2>
+<input type="password" id="password">
+<button onclick="checkLogin()">LOGIN</button>
+<p id="errorMsg" style="color:red;"></p>
+</div>
+</div>
+
+<div class="card">
+
+<div id="clock"></div>
+
+<h3>SADEE VIP SIGNAL</h3>
+
+<input type="time" id="aBox">
+<input type="time" id="bBox">
+
+<button onclick="generate()">GENERATE</button>
+
+<button class="smallBtn" onclick="copyNext()">COPY</button>
+<button class="smallBtn" onclick="clearHistory()">CLEAR</button>
+
+<div id="nextTime"></div>
+
+<div id="list"></div>
+<div id="history"></div>
+
+<canvas id="graph" width="300" height="120"></canvas>
+
+<div class="status" id="liveUsers"></div>
+
+<div id="chatBox">
+<h4>LIVE CHAT</h4>
+<div id="messages"></div>
+<input id="msg" placeholder="Type message...">
+<button onclick="sendMsg()">SEND</button>
+</div>
+
+<!-- 🔥 ADMIN BUTTON -->
+<button onclick="togglePanel()">⚙️ ADMIN PANEL</button>
+
+<!-- ========================= -->
+<!-- 🔥 UPGRADED ADMIN PANEL -->
+<!-- ========================= -->
+<div id="panel">
+
+<h3>⚙️ ADMIN CONTROL CENTER</h3>
+
+<div class="panelBox">
+<p id="adminLiveUsers">🟢 LIVE USERS: 0</p>
+<p>🔥 SYSTEM ACTIVE</p>
+</div>
+
+<input id="setUsers" placeholder="Set Live Users">
+<button onclick="setLiveUsers()">UPDATE USERS</button>
+
+<input id="customMsg" placeholder="Send Admin Message">
+<button onclick="sendAdminMsg()">SEND BROADCAST</button>
+
+<button onclick="boostUsers()">🚀 BOOST USERS</button>
+<button onclick="clearChat()">🗑 CLEAR CHAT</button>
+
+<button onclick="togglePanel()" style="background:#ef4444;">❌ CLOSE PANEL</button>
+
+</div>
+
+<div class="owner">
+owner - Sadew Pehesara
+</div>
+
+</div>
+
+<script>
+
+/* LOGIN */
+function checkLogin(){
+    let pass=document.getElementById("password").value;
+    if(pass==="SADEW7002"){
+        document.getElementById("loginScreen").style.display="none";
+    }else{
+        document.getElementById("errorMsg").innerText="Wrong Password";
+    }
+}
+
+/* CLOCK */
+setInterval(()=>{
+    document.getElementById("clock").innerText=new Date().toLocaleTimeString();
+},1000);
+
+/* GENERATE */
+function generate(){
+    let a=document.getElementById("aBox").value;
+    let b=document.getElementById("bBox").value;
+    if(!a||!b)return;
+
+    let [ah,am]=a.split(":").map(Number);
+    let [bh,bm]=b.split(":").map(Number);
+
+    let diff=(ah*60+am)-(bh*60+bm);
+    if(diff<0) diff+=1440;
+
+    let next=(ah*60+am)+diff;
+
+    let nh=Math.floor(next/60)%24;
+    let nm=next%60;
+
+    document.getElementById("nextTime").innerText=
+    "NEXT: "+String(nh).padStart(2,'0')+":"+String(nm).padStart(2,'0');
+}
+
+/* COPY */
+function copyNext(){
+    navigator.clipboard.writeText(
+        document.getElementById("nextTime").innerText
+    );
+}
+
+/* CLEAR */
+function clearHistory(){
+    document.getElementById("list").innerHTML="";
+    document.getElementById("history").innerHTML="";
+}
+
+/* CHAT */
+function sendMsg(){
+    let msg=document.getElementById("msg").value;
+    if(!msg)return;
+
+    let div=document.createElement("div");
+    div.innerText="User: "+msg;
+
+    document.getElementById("messages").appendChild(div);
+    document.getElementById("msg").value="";
+}
+
+/* LIVE USERS */
+let live=120;
+
+function updateUsers(){
+    live += Math.random()*10-5;
+    if(live<50) live=50;
+    if(live>300) live=300;
+
+    document.getElementById("liveUsers").innerText=
+    "🟢 LIVE USERS: "+Math.floor(live)+" | 🔥 SIGNAL ACTIVE";
+
+    document.getElementById("adminLiveUsers").innerText=
+    "🟢 LIVE USERS: "+Math.floor(live);
+}
+setInterval(updateUsers,2000);
+updateUsers();
+
+/* ========================= */
+/* 🔥 ADMIN PANEL FUNCTIONS */
+/* ========================= */
+
+function togglePanel(){
+    let p=document.getElementById("panel");
+    p.style.display = (p.style.display==="block") ? "none" : "block";
+}
+
+function setLiveUsers(){
+    let val=document.getElementById("setUsers").value;
+
+    document.getElementById("liveUsers").innerText=
+    "🟢 LIVE USERS: "+val+" | 🔥 SIGNAL ACTIVE";
+
+    document.getElementById("adminLiveUsers").innerText=
+    "🟢 LIVE USERS: "+val;
+}
+
+function sendAdminMsg(){
+    let msg=document.getElementById("customMsg").value;
+    if(!msg)return;
+
+    let div=document.createElement("div");
+    div.innerText="👑 ADMIN: "+msg;
+    div.style.color="#00ffcc";
+    div.style.background="#111827";
+    div.style.padding="8px";
+    div.style.margin="5px 0";
+    div.style.borderRadius="10px";
+
+    document.getElementById("messages").appendChild(div);
+}
+
+function clearChat(){
+    document.getElementById("messages").innerHTML="";
+}
+
+function boostUsers(){
+    let boost=Math.floor(Math.random()*200)+100;
+
+    document.getElementById("liveUsers").innerText=
+    "🟢 LIVE USERS: "+boost+" | 🔥 SIGNAL ACTIVE";
+
+    document.getElementById("adminLiveUsers").innerText=
+    "🟢 LIVE USERS: "+boost;
+}
+
+</script>
+
+</body>
+</html>
